@@ -1,0 +1,39 @@
+<nav class="navbar" role="navigation">
+  <div class="nav-brand">
+    <a routerLink="/" class="brand-link" (click)="closeMenu()">
+      <h1>🛍️ Product Store</h1>
+    </a>
+  </div>
+
+  <button class="menu-toggle" aria-label="Toggle menu" [attr.aria-expanded]="menuOpen" (click)="toggleMenu()">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
+
+  <div class="nav-links" id="primary-menu" [class.open]="menuOpen" role="menu">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeMenu()">🏠 Home</a>
+    <a routerLink="/products" routerLinkActive="active" (click)="closeMenu()">📦 Products</a>
+    <a routerLink="/first" routerLinkActive="active" (click)="closeMenu()">🧭 First</a>
+    <a routerLink="/second" routerLinkActive="active" (click)="closeMenu()">📝 Forms</a>
+    <a routerLink="/env" routerLinkActive="active" (click)="closeMenu()">🌍 Env</a>
+
+    @if (!isAuthenticated) {
+      <a routerLink="/login" routerLinkActive="active" (click)="closeMenu()">🔐 Login</a>
+      <a routerLink="/register" routerLinkActive="active" (click)="closeMenu()">👤 Register</a>
+    }
+
+    @if (isAuthenticated) {
+      <span class="user-info">👋 {{ getUserDisplayName() }}</span>
+      <button class="logout-btn" (click)="logout(); closeMenu()">🚪 Logout</button>
+    }
+  </div>
+
+  @if (menuOpen) {
+    <div class="backdrop" (click)="closeMenu()"></div>
+  }
+</nav>
+
+<div class="content">
+  <router-outlet></router-outlet>
+</div>

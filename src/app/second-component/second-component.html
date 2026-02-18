@@ -1,0 +1,41 @@
+<div class="form-container">
+  <h2>User Registration Form</h2>
+  <form [formGroup]="myform" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="username">Username:</label>
+      <input type="text" id="username" formControlName="username" required maxlength="40" minlength="6" />
+      <div class="error" *ngIf="username?.invalid && (username?.dirty || username?.touched)">
+        <small *ngIf="username?.errors?.['required']">Username is required.</small>
+        <small *ngIf="username?.errors?.['minlength']">Username must be at least 6 characters.</small>
+        <small *ngIf="username?.errors?.['maxlength']">Username cannot exceed 40 characters.</small>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password:</label>
+      <input type="password" id="password" formControlName="password" />
+    </div>
+
+    <div class="button-group">
+      <button type="submit" [disabled]="myform.invalid">Submit</button>
+    </div>
+  </form>
+
+  <p>
+    {{ myform.value | json }}
+  </p>
+
+
+  <h2>Template Driven Form</h2>
+  <div class="form-group">
+    <label for="firstName">First Name:</label>
+    <input type="text" id="firstName" name="firstName" class="form-control" required minlength="6" maxlength="10"
+    [(ngModel)]="person.firstName" #firstName="ngModel" />
+      <div class="error" *ngIf="firstName?.invalid && (firstName?.dirty || firstName?.touched)">
+        <small *ngIf="firstName?.errors?.['required']">First name is required.</small>
+        <small *ngIf="firstName?.errors?.['minlength']">First name must be at least 6 characters.</small>
+        <small *ngIf="firstName?.errors?.['maxlength']">First name cannot exceed 10 characters.</small>
+      </div>
+  </div>
+  <p><strong>Person:</strong> {{ person | json }}</p>
+</div>

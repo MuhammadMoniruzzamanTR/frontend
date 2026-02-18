@@ -1,0 +1,104 @@
+<div class="container">
+  <h1>{{ title }}</h1>
+
+  <!-- Product Filters & Search -->
+  <div class="filters-section">
+    <h2>🛍️ Product Catalog</h2>
+    
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <input 
+        type="text" 
+        placeholder="Search products..." 
+        #searchInput
+        (input)="searchProducts(searchInput.value)"
+        class="search-input"
+      />
+      <button (click)="resetFilters()" class="btn btn-secondary">Reset</button>
+    </div>
+
+    <!-- Category Filter -->
+    <div class="category-filter">
+      <label>Filter by Category:</label>
+      <select (change)="onCategoryChange($event)" class="category-select" #categorySelect>
+        <option value="all">All Categories</option>
+        <option *ngFor="let category of categories; trackBy: trackByCategory" [value]="category.name">{{ category.name }}</option>
+      </select>
+      <button (click)="showInStockOnly()" class="btn btn-success">In Stock Only</button>
+      
+      <!-- Debug buttons -->
+      <div style="margin-top: 10px;">
+        <button (click)="testDropdown()" class="btn btn-warning">Test Dropdown Event</button>
+        <button (click)="logCategories()" class="btn btn-info">Log Categories</button>
+      </div>
+    </div>
+
+    <!-- Loading indicator -->
+    <div *ngIf="loading" class="loading">
+      <p>🔄 Loading products...</p>
+    </div>
+  </div>
+
+  <!-- Product Grid -->
+  <div class="products-grid" *ngIf="!loading">
+    <!-- Enhanced Debug Info -->
+    <div style="background: #e3f2fd; padding: 15px; margin: 10px 0; border-radius: 5px; font-family: monospace;">
+      <strong>🐛 Debug Information:</strong><br>
+      Loading: {{ loading }}<br>
+      Products Count: {{ products.length }}<br>
+      Categories Count: {{ categories.length }}<br>
+      Selected Category: {{ selectedCategory }}<br>
+      Search Term: {{ searchTerm }}<br>
+      <br>
+      <strong>Products Array:</strong> {{ products.length > 0 ? 'Has Data' : 'Empty' }}<br>
+      <strong>Categories Array:</strong> {{ categories.length > 0 ? 'Has Data' : 'Empty' }}<br>
+      <br>
+      <div *ngIf="products.length > 0">
+        <strong>First Product:</strong> {{ products[0].name }} (ID: {{ products[0].id }})<br>
+      </div>
+      <div *ngIf="categories.length > 0">
+        <strong>First Category:</strong> {{ categories[0].name }} (ID: {{ categories[0].id }})<br>
+      </div>
+    </div>
+    
+    <div *ngIf="products.length === 0" class="no-products">
+      <p>😕 No products found</p>
+    </div>
+
+    <div *ngFor="let product of products; trackBy: trackByProduct" class="product-card">
+      <div class="product-header">
+        <h3>{{ product.name }}</h3>
+        <span class="product-price">${{ product.price }}</span>
+      </div>
+      
+      <div class="product-body">
+        <p class="product-description">{{ product.description || 'No description available' }}</p>
+        <div class="product-meta">
+          <span class="product-category">📂 {{ product.productCategory?.name || 'No category' }}</span>
+          <span class="product-category-id">🏷️ Category ID: {{ product.productCategoryId }}</span>
+        </div>
+      </div>
+
+      <div class="product-actions">
+        <button 
+          (click)="viewProductDetails(product.id)" 
+          class="btn btn-primary"
+        >
+          View Details
+        </button>
+        <button 
+          class="btn btn-success"
+          (click)="addToCart(product)"
+        >
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+<router-outlet></router-outlet>

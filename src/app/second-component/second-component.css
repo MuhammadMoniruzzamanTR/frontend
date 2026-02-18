@@ -1,0 +1,139 @@
+.form-container {
+  max-width: 500px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+label {
+  font-weight: 600;
+  color: #34495e;
+}
+
+input {
+  padding: 0.75rem;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: #3498db;
+}
+
+input.ng-invalid.ng-touched {
+  border-color: #e74c3c;
+}
+
+.error {
+  color: #e74c3c;
+  font-size: 0.85rem;
+}
+
+.error small {
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.button-group {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+button {
+  flex: 1;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button[type="submit"] {
+  background: #3498db;
+  color: white;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  background: #2980b9;
+}
+
+button[type="submit"]:disabled {
+  background: #95a5a6;
+  cursor: not-allowed;
+}
+
+button[type="button"] {
+  background: #95a5a6;
+  color: white;
+}
+
+button[type="button"]:hover {
+  background: #7f8c8d;
+}
+
+.form-status {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #ecf0f1;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.submitted-data {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: #e8f5e9;
+  border-radius: 4px;
+  border-left: 4px solid #4caf50;
+}
+
+.submitted-data h3 {
+  color: #2e7d32;
+  margin-bottom: 1rem;
+}
+
+.submitted-data p {
+  margin: 0.5rem 0;
+  color: #1b5e20;
+}
+
+.navigation {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.navigation a {
+  color: #3498db;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.navigation a:hover {
+  text-decoration: underline;
+}

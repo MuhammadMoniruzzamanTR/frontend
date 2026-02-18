@@ -1,0 +1,170 @@
+<div class="register-container">
+  <!-- Header -->
+  <div class="register-header">
+    <h1 class="register-title">
+      <span class="register-icon">👤</span>
+      Create Account
+    </h1>
+    <p class="register-subtitle">Join our product store today</p>
+  </div>
+
+  <!-- Registration Form -->
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form" novalidate>
+    
+    <!-- Name Fields Row -->
+    <div class="form-row">
+      <!-- First Name -->
+      <div class="form-group">
+        <label for="firstName" class="form-label">First Name *</label>
+        <input
+          id="firstName"
+          type="text"
+          formControlName="firstName"
+          class="form-input"
+          placeholder="Enter your first name"
+          [class.error]="registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched"
+        />
+        <div class="error-message" *ngIf="getFieldError('firstName')">
+          {{ getFieldError('firstName') }}
+        </div>
+      </div>
+
+      <!-- Last Name -->
+      <div class="form-group">
+        <label for="lastName" class="form-label">Last Name *</label>
+        <input
+          id="lastName"
+          type="text"
+          formControlName="lastName"
+          class="form-input"
+          placeholder="Enter your last name"
+          [class.error]="registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched"
+        />
+        <div class="error-message" *ngIf="getFieldError('lastName')">
+          {{ getFieldError('lastName') }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group">
+      <label for="email" class="form-label">Email Address *</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        class="form-input"
+        placeholder="Enter your email address"
+        [class.error]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched"
+      />
+      <div class="error-message" *ngIf="getFieldError('email')">
+        {{ getFieldError('email') }}
+      </div>
+    </div>
+
+    <!-- Username -->
+    <div class="form-group">
+      <label for="username" class="form-label">Username *</label>
+      <input
+        id="username"
+        type="text"
+        formControlName="username"
+        class="form-input"
+        placeholder="Choose a username"
+        [class.error]="registerForm.get('username')?.invalid && registerForm.get('username')?.touched"
+      />
+      <div class="error-message" *ngIf="getFieldError('username')">
+        {{ getFieldError('username') }}
+      </div>
+      <div class="field-hint">Letters, numbers, and underscores only</div>
+    </div>
+
+    <!-- Password -->
+    <div class="form-group">
+      <label for="password" class="form-label">Password *</label>
+      <input
+        id="password"
+        type="password"
+        formControlName="password"
+        class="form-input"
+        placeholder="Create a strong password"
+        [class.error]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched"
+      />
+      <div class="error-message" *ngIf="getFieldError('password')">
+        {{ getFieldError('password') }}
+      </div>
+      <div class="password-requirements">
+        <div class="requirement" [class.met]="hasUpperCase()">
+          ✓ Uppercase letter
+        </div>
+        <div class="requirement" [class.met]="hasLowerCase()">
+          ✓ Lowercase letter
+        </div>
+        <div class="requirement" [class.met]="hasNumber()">
+          ✓ Number
+        </div>
+        <div class="requirement" [class.met]="hasSpecialChar()">
+          ✓ Special character
+        </div>
+        <div class="requirement" [class.met]="hasMinLength()">
+          ✓ At least 8 characters
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirm Password -->
+    <div class="form-group">
+      <label for="confirmPassword" class="form-label">Confirm Password *</label>
+      <input
+        id="confirmPassword"
+        type="password"
+        formControlName="confirmPassword"
+        class="form-input"
+        placeholder="Confirm your password"
+        [class.error]="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched"
+      />
+      <div class="error-message" *ngIf="getFieldError('confirmPassword')">
+        {{ getFieldError('confirmPassword') }}
+      </div>
+    </div>
+
+    <!-- Error Message -->
+    <div class="alert alert-error" *ngIf="errorMessage">
+      <span class="alert-icon">⚠️</span>
+      {{ errorMessage }}
+    </div>
+
+    <!-- Success Message -->
+    <div class="alert alert-success" *ngIf="successMessage">
+      <span class="alert-icon">✅</span>
+      {{ successMessage }}
+    </div>
+
+    <!-- Submit Button -->
+    <button
+      type="submit"
+      class="register-button"
+      [disabled]="registerForm.invalid || isSubmitting"
+      [class.loading]="isSubmitting"
+    >
+      <span *ngIf="!isSubmitting">Create Account</span>
+      <span *ngIf="isSubmitting" class="loading-text">
+        <span class="spinner"></span>
+        Creating Account...
+      </span>
+    </button>
+
+    <!-- Navigation Links -->
+    <div class="form-links">
+      <p class="link-text">
+        Already have an account?
+        <button type="button" class="link-button" (click)="goToLogin()">
+          Sign In
+        </button>
+      </p>
+      <button type="button" class="back-button" (click)="goToHome()">
+        ← Back to Home
+      </button>
+    </div>
+  </form>
+</div>
